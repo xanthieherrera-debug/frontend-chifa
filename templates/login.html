@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Admin Chifa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .login-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1552566626-52f8b828add9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover;
+        }
+        /* Estilo para el mensaje de error */
+        #error-msg { display: none; }
+    </style>
+</head>
+<body class="login-bg min-h-screen flex items-center justify-center px-4">
+
+    <div class="max-w-md w-full bg-white rounded-2xl shadow-2xl overflow-hidden transition-all transform hover:scale-[1.01]">
+        
+        <div class="bg-slate-900 pt-8 pb-6 text-center">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-amber-500 rounded-full mb-4">
+                <i class="fas fa-user-shield text-white text-2xl"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-white uppercase tracking-wider">Panel de Control</h2>
+            <p class="text-amber-400 text-sm mt-1 font-medium">Chifa Restaurant</p>
+        </div>
+
+        <div class="p-8">
+            <div id="error-msg" class="mb-4 p-3 bg-red-100 border-l-4 border-red-500 text-red-700 text-sm">
+                Credenciales incorrectas. Intente de nuevo.
+            </div>
+
+            <form id="loginForm" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Usuario / Email</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                            <i class="fas fa-envelope"></i>
+                        </span>
+                        <input type="email" id="email" required
+                            class="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition"
+                            placeholder="admin@chifa.com">
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between mb-2">
+                        <label class="text-sm font-semibold text-gray-700">Contraseña</label>
+                        <a href="#" class="text-xs text-amber-600 hover:text-amber-700 font-medium">¿Olvidaste tu clave?</a>
+                    </div>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                            <i class="fas fa-lock"></i>
+                        </span>
+                        <input type="password" id="password" required
+                            class="w-full pl-10 pr-12 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition"
+                            placeholder="••••••••">
+                        <button type="button" onclick="togglePassword()" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-amber-500">
+                            <i id="eye-icon" class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center">
+                    <input type="checkbox" id="remember" class="w-4 h-4 text-amber-500 border-gray-300 rounded focus:ring-amber-500">
+                    <label for="remember" class="ml-2 text-sm text-gray-600">Mantener sesión iniciada</label>
+                </div>
+
+                <button type="submit" 
+                    class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-lg shadow-lg hover:shadow-xl transition transform active:scale-95 flex items-center justify-center">
+                    <span id="btn-text">INGRESAR</span>
+                    <i id="btn-spinner" class="fas fa-circle-notch fa-spin ml-2 hidden"></i>
+                </button>
+            </form>
+        </div>
+
+        <div class="bg-gray-50 px-8 py-4 border-t border-gray-100 text-center">
+            <p class="text-xs text-gray-500">
+                Solo personal autorizado. <br>
+                &copy; 2026 Chifa Restaurant - Todos los derechos reservados.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Función para mostrar/ocultar contraseña
+        function togglePassword() {
+            const passInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eye-icon');
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                eyeIcon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                passInput.type = 'password';
+                eyeIcon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        // Lógica de validación
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Evita que la página se recargue
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorMsg = document.getElementById('error-msg');
+            const btnText = document.getElementById('btn-text');
+            const btnSpinner = document.getElementById('btn-spinner');
+
+            // Mostrar estado de carga
+            btnText.innerText = "VERIFICANDO...";
+            btnSpinner.classList.remove('hidden');
+            errorMsg.style.display = 'none';
+
+            setTimeout(() => {
+                // Validación de credenciales solicitadas
+                if (email === "admin_chifa@gmail.com" && password === "Chifaecuador2026") {
+                    // Si es correcto, redirigir al Dashboard (usa el nombre de tu archivo admin)
+                    window.location.href = "/admin"; 
+                } else {
+                    // Si es incorrecto, mostrar error
+                    btnText.innerText = "INGRESAR";
+                    btnSpinner.classList.add('hidden');
+                    errorMsg.style.display = 'block';
+                }
+            }, 1000); // Simulamos una pequeña carga de 1 segundo
+        });
+    </script>
+</body>
+</html>
+
+
+

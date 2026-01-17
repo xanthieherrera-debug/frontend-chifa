@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Reservar Mesa - Chifa Restaurant{% endblock %}
+
+{% block content %}
+<section class="min-h-screen pt-24 pb-12 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4">
+        
+        <div class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-gray-900 mb-2">Reserva tu Mesa</h1>
+            <p class="text-gray-600">Asegura tu lugar y disfruta de la mejor experiencia gastronómica.</p>
+            <div class="w-20 h-1 bg-amber-500 mx-auto mt-4"></div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="md:col-span-1 space-y-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-info-circle text-amber-500 mr-2"></i> Importante
+                    </h3>
+                    <ul class="text-sm text-gray-600 space-y-3">
+                        <li class="flex items-start">
+                            <span class="text-amber-500 mr-2">•</span>
+                            Reservas con mínimo 2 horas de anticipación.
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-amber-500 mr-2">•</span>
+                            Tolerancia de espera: 15 minutos.
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-amber-500 mr-2">•</span>
+                            Para grupos mayores a 10 personas, contáctanos por teléfono.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-amber-500 p-6 rounded-2xl shadow-lg text-white">
+                    <h3 class="font-bold mb-2">¿Necesitas ayuda?</h3>
+                    <p class="text-sm opacity-90 mb-4">Llámanos directamente para consultas urgentes.</p>
+                    <a href="tel:+5112345678" class="block text-center bg-black/20 hover:bg-black/30 py-2 rounded-lg transition-colors font-bold">
+                        +51 1 234 5678
+                    </a>
+                </div>
+            </div>
+
+            <div class="md:col-span-2">
+                <form action="/confirmar-reserva" method="POST" class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="flex flex-col">
+                            <label for="nombre" class="text-sm font-semibold text-gray-700 mb-1">Nombre Completo</label>
+                            <input type="text" id="nombre" name="nombre" required placeholder="Ej. Juan Pérez"
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all">
+                        </div>
+
+                        <div class="flex flex-col">
+                            <label for="email" class="text-sm font-semibold text-gray-700 mb-1">Correo Electrónico</label>
+                            <input type="email" id="email" name="email" required placeholder="juan@ejemplo.com"
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all">
+                        </div>
+
+                        <div class="flex flex-col">
+                            <label for="fecha" class="text-sm font-semibold text-gray-700 mb-1">Fecha</label>
+                            <input type="date" id="fecha" name="fecha" required
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all">
+                        </div>
+
+                        <div class="flex flex-col">
+                            <label for="hora" class="text-sm font-semibold text-gray-700 mb-1">Hora</label>
+                            <select id="hora" name="hora" required
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all bg-white">
+                                <option value="" disabled selected>Selecciona una hora</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="13:00">01:00 PM</option>
+                                <option value="14:00">02:00 PM</option>
+                                <option value="19:00">07:00 PM</option>
+                                <option value="20:00">08:00 PM</option>
+                                <option value="21:00">09:00 PM</option>
+                            </select>
+                        </div>
+
+                        <div class="flex flex-col sm:col-span-2">
+                            <label for="personas" class="text-sm font-semibold text-gray-700 mb-1">Número de Personas</label>
+                            <input type="number" id="personas" name="personas" min="1" max="10" required placeholder="¿Cuántos vienen?"
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all">
+                        </div>
+
+                        <div class="flex flex-col sm:col-span-2">
+                            <label for="comentarios" class="text-sm font-semibold text-gray-700 mb-1">Notas especiales (Opcional)</label>
+                            <textarea id="comentarios" name="comentarios" rows="3" placeholder="Ej. Alergias, cumpleaños, mesa cerca a la ventana..."
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all resize-none"></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" 
+                        class="w-full bg-amber-500 hover:bg-amber-600 text-black font-bold py-4 rounded-xl shadow-lg shadow-amber-200 transition-all transform hover:-translate-y-1 active:scale-95">
+                        Confirmar Reservación
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Configurar la fecha mínima como "hoy"
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('fecha').setAttribute('min', today);
+</script>
+{% endblock %}
