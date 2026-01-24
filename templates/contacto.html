@@ -1,11 +1,128 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=}, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contáctanos - Chifa Imperial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        #map {
+            height: 400px;
+            border-radius: 1.5rem;
+            z-index: 1;
+        }
+
+        .contact-card:hover i {
+            transform: scale(1.2) rotate(10deg);
+            transition: all 0.3s;
+        }
+    </style>
 </head>
-<body>
-    
+
+<body class="bg-slate-50 font-sans text-slate-900">
+
+    <section class="bg-slate-900 py-16 px-6 text-center text-white">
+        <h1 class="text-4xl md:text-5xl font-black mb-4 tracking-tight">Ponte en <span
+                class="text-amber-500">Contacto</span></h1>
+        <p class="text-slate-400 max-w-2xl mx-auto">¿Tienes hambre o quieres reservar para un evento especial? Estamos
+            aquí para servirte el mejor sabor oriental.</p>
+    </section>
+
+    <main class="max-w-7xl mx-auto py-12 px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <div class="space-y-6">
+                <a href="tel:+51900123456"
+                    class="contact-card block bg-white p-6 rounded-3xl shadow-sm border border-slate-100 hover:shadow-md transition group">
+                    <div class="flex items-center">
+                        <div
+                            class="w-12 h-12 bg-green-100 text-green-600 rounded-2xl flex items-center justify-center text-xl mr-4 group-hover:bg-green-600 group-hover:text-white transition-colors">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase">Llámanos ahora</p>
+                            <p class="text-xl font-bold text-slate-800">+51 900 123 456</p>
+                        </div>
+                    </div>
+                </a>
+
+                <div
+                    class="contact-card bg-white p-6 rounded-3xl shadow-sm border border-slate-100 hover:shadow-md transition group">
+                    <div class="flex items-center">
+                        <div
+                            class="w-12 h-12 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center text-xl mr-4 group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase">Visítanos en</p>
+                            <p class="text-lg font-bold text-slate-800">Av. Las Flores 123, San Borja</p>
+                            <p class="text-sm text-slate-500">Lima, Perú</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 text-white p-8 rounded-3xl shadow-xl">
+                    <h3 class="font-bold text-xl mb-4 italic text-amber-500">Horarios de Atención</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex justify-between border-b border-slate-800 pb-2">
+                            <span>Lunes - Sábado</span>
+                            <span class="font-bold">12:00 PM - 11:00 PM</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Domingos</span>
+                            <span class="font-bold">12:00 PM - 10:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2 space-y-8">
+                <div class="bg-white p-4 rounded-[2rem] shadow-sm border border-slate-100">
+                    <div id="map"></div>
+                </div>
+
+                <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100">
+                    <h2 class="text-2xl font-bold mb-6">Envíanos un mensaje</h2>
+                    <form action="#" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="text" placeholder="Tu Nombre"
+                            class="w-full bg-slate-50 border-none rounded-xl p-4 focus:ring-2 focus:ring-amber-500 outline-none">
+                        <input type="email" placeholder="Correo Electrónico"
+                            class="w-full bg-slate-50 border-none rounded-xl p-4 focus:ring-2 focus:ring-amber-500 outline-none">
+                        <textarea placeholder="¿En qué podemos ayudarte?"
+                            class="w-full bg-slate-50 border-none rounded-xl p-4 focus:ring-2 focus:ring-amber-500 outline-none md:col-span-2 h-32"></textarea>
+                        <button type="submit"
+                            class="bg-amber-500 text-white font-bold py-4 rounded-xl hover:bg-amber-600 transition shadow-lg shadow-amber-200 md:col-span-2">
+                            Enviar Mensaje <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Coordenadas de ejemplo (Lima, Perú)
+        const lat = -12.1092;
+        const lng = -77.0163;
+
+        // Inicializar mapa
+        const map = L.map('map').setView([lat, lng], 16);
+
+        // Añadir capa de diseño del mapa (OpenStreetMap)
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
+
+        // Añadir un marcador personalizado
+        const marker = L.marker([lat, lng]).addTo(map)
+            .bindPopup('<b class="text-amber-600 text-lg">Chifa Imperial</b><br>¡Te esperamos con el mejor arroz chaufa!')
+            .openPopup();
+    </script>
 </body>
+
 </html>

@@ -1,175 +1,290 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - Chifa</title>
+    <title>Admin Dashboard - Chifa Pro</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-        .view-section { display: none; }
-        .view-section.active { display: block; animation: fadeIn 0.3s ease; }
-        .nav-link.active { background-color: #f59e0b; color: white; border-radius: 0.75rem; }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        .view-section {
+            display: none;
         }
 
-        /* Control de Sidebar en Móvil */
-        #sidebar { transition: transform 0.3s ease-in-out; }
-        .sidebar-hidden { transform: translateX(-100%); }
-        .sidebar-visible { transform: translateX(0); }
+        .view-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .nav-link.active {
+            background: #f59e0b;
+            color: white;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
     </style>
 </head>
-<body class="bg-slate-50 font-sans antialiased">
 
-    <div id="overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-[60] hidden"></div>
+<body class="bg-slate-50 font-sans text-slate-900">
 
     <div class="flex h-screen overflow-hidden">
-        
-        <aside id="sidebar" class="fixed inset-y-0 left-0 w-72 bg-slate-900 text-white z-[70] sidebar-hidden md:translate-x-0 md:static md:flex md:flex-col shadow-2xl transition-transform duration-300">
-            <div class="p-6 border-b border-slate-800 flex justify-between items-center">
-                <div>
-                    <h2 class="text-xl font-bold text-amber-400">AdminChifa</h2>
-                    <p class="text-[10px] text-slate-400 uppercase tracking-widest">Panel de Control</p>
-                </div>
-                <button onclick="toggleSidebar()" class="md:hidden text-slate-400 hover:text-white text-2xl">
-                    <i class="fas fa-times-circle"></i>
-                </button>
+        <aside class="w-72 bg-slate-900 text-white hidden md:flex flex-col shadow-2xl">
+            <div class="p-8 border-b border-slate-800 text-center">
+                <h2 class="text-2xl font-black text-amber-500 italic">CHIFA<span class="text-white">ADMIN</span></h2>
             </div>
-            
-            <nav class="flex-1 mt-6 px-4 space-y-2 overflow-y-auto">
-                <button onclick="changeModule('dashboard', this)" class="nav-link active w-full flex items-center p-4 text-slate-300 hover:bg-slate-800 transition group">
-                    <i class="fas fa-chart-pie mr-3 w-5 text-center group-hover:text-amber-400"></i> Dashboard
+            <nav class="flex-1 mt-6 px-4 space-y-2">
+                <button onclick="changeModule('dashboard', this)"
+                    class="nav-link active w-full flex items-center p-4 rounded-xl transition-all group">
+                    <i class="fas fa-chart-pie mr-3"></i> Dashboard
                 </button>
-                <button onclick="changeModule('inventario', this)" class="nav-link w-full flex items-center p-4 text-slate-300 hover:bg-slate-800 transition group">
-                    <i class="fas fa-boxes mr-3 w-5 text-center group-hover:text-amber-400"></i> Inventario
+                <button onclick="changeModule('empleados', this)"
+                    class="nav-link w-full flex items-center p-4 rounded-xl transition-all group text-slate-400 hover:bg-slate-800">
+                    <i class="fas fa-user-tie mr-3"></i> Empleados
                 </button>
-                <button onclick="changeModule('empleados', this)" class="nav-link w-full flex items-center p-4 text-slate-300 hover:bg-slate-800 transition group">
-                    <i class="fas fa-user-tie mr-3 w-5 text-center group-hover:text-amber-400"></i> Empleados
-                </button>
-                <button onclick="changeModule('facturas', this)" class="nav-link w-full flex items-center p-4 text-slate-300 hover:bg-slate-800 transition group">
-                    <i class="fas fa-file-invoice-dollar mr-3 w-5 text-center group-hover:text-amber-400"></i> Facturas
+                <button onclick="changeModule('inventario', this)"
+                    class="nav-link w-full flex items-center p-4 rounded-xl transition-all group text-slate-400 hover:bg-slate-800">
+                    <i class="fas fa-boxes-stacked mr-3"></i> Inventario
                 </button>
             </nav>
-
-            <div class="p-4 bg-slate-950">
-                <a href="/" class="flex items-center justify-center p-3 bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white rounded-xl transition border border-red-500/20">
-                    <i class="fas fa-sign-out-alt mr-2"></i> Cerrar Sesión
-                </a>
-            </div>
         </aside>
 
-        <div class="flex-1 flex flex-col min-w-0">
-            <header class="bg-white border-b border-slate-200 h-16 flex items-center justify-between px-6 sticky top-0 z-50">
-                <div class="flex items-center">
-                    <button onclick="toggleSidebar()" class="md:hidden mr-4 p-2 text-slate-600 bg-slate-100 rounded-lg">
-                        <i class="fas fa-bars"></i>
-                    </button>
-                    <h1 id="module-title" class="text-lg font-bold text-slate-800">Dashboard</h1>
-                </div>
-                <div class="flex items-center gap-3">
-                    <div class="text-right hidden sm:block">
-                        <p class="text-xs font-bold text-slate-800">Administrador</p>
-                        <p class="text-[10px] text-green-500">En línea</p>
-                    </div>
-                    <img src="https://ui-avatars.com/api/?name=Admin&background=f59e0b&color=fff" class="w-10 h-10 rounded-full border-2 border-slate-100">
+        <main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+            <header class="bg-white border-b border-slate-200 h-20 flex items-center px-8 justify-between">
+                <h1 id="module-title" class="text-xl font-bold">Dashboard de Estadísticas</h1>
+                <div class="flex items-center gap-3 text-sm font-medium text-slate-600">
+                    <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full">Sucursal Principal</span>
                 </div>
             </header>
 
-            <main class="flex-1 overflow-y-auto p-4 md:p-8">
-                
-                <section id="dashboard" class="view-section active">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                            <h3 class="text-slate-500 text-xs font-bold uppercase italic">Ventas</h3>
-                            <p class="text-2xl font-black text-slate-800">S/ 4,500</p>
-                        </div>
-                        </div>
-                </section>
+            <div class="flex-1 overflow-y-auto p-8">
 
-                <section id="inventario" class="view-section">
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                        <div class="p-6 border-b flex justify-between items-center">
-                            <h2 class="font-bold">Control de Stock</h2>
-                            <button class="bg-amber-500 text-white px-4 py-2 rounded-lg text-sm">+ Nuevo</button>
+                <section id="dashboard" class="view-section active space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                            <h3 class="text-slate-400 text-xs font-bold uppercase mb-2">Plato Más Vendido</h3>
+                            <p class="text-2xl font-black text-slate-800">Arroz Chaufa Especial</p>
+                            <span class="text-green-500 text-sm font-bold">+15% vs ayer</span>
                         </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left">
-                                <thead class="bg-slate-50 text-slate-500 text-xs uppercase">
-                                    <tr><th class="p-4">Item</th><th class="p-4">Cantidad</th></tr>
-                                </thead>
-                                <tbody>
-                                    <tr><td class="p-4">Arroz Chaufa (Insumo)</td><td class="p-4">50kg</td></tr>
-                                </tbody>
-                            </table>
+                        <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
+                            <h3 class="text-slate-400 text-xs font-bold uppercase mb-2">Ingresos Estimados</h3>
+                            <p class="text-2xl font-black text-slate-800 font-mono">S/ 4,250.00</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+                        <h3 class="font-bold mb-6 italic text-slate-700">Rendimiento por Categoría de Platos</h3>
+                        <div class="h-64">
+                            <canvas id="platosChart"></canvas>
                         </div>
                     </div>
                 </section>
 
                 <section id="empleados" class="view-section">
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-center">
-                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
-                            <img src="https://ui-avatars.com/api/?name=C+V" class="mx-auto rounded-full mb-4">
-                            <h4 class="font-bold">Carlos Villagrán</h4>
-                            <p class="text-sm text-slate-500">Chef de Cocina</p>
+                    <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100">
+                        <div class="p-6 border-b flex justify-between items-center bg-slate-50/50">
+                            <h2 class="font-black text-slate-700 tracking-tight uppercase">Gestión de Personal</h2>
+                            <button onclick="openModal('empleado')"
+                                class="bg-amber-500 text-white px-5 py-2 rounded-xl font-bold text-sm hover:bg-amber-600 transition shadow-lg shadow-amber-200">
+                                <i class="fas fa-plus mr-2"></i> Nuevo Empleado
+                            </button>
                         </div>
+                        <table class="w-full text-left">
+                            <thead class="bg-slate-50 text-slate-400 text-[10px] uppercase font-bold">
+                                <tr>
+                                    <th class="p-6">Nombre</th>
+                                    <th class="p-6">Ocupación</th>
+                                    <th class="p-6 text-right">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lista-empleados" class="divide-y divide-slate-100">
+                            </tbody>
+                        </table>
                     </div>
                 </section>
 
-                <section id="facturas" class="view-section">
-                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 text-center">
-                        <i class="fas fa-file-invoice text-4xl text-slate-300 mb-4"></i>
-                        <p class="text-slate-500 italic">No hay facturas emitidas el día de hoy.</p>
+                <section id="inventario" class="view-section">
+                    <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100">
+                        <div class="p-6 border-b flex justify-between items-center bg-slate-50/50">
+                            <h2 class="font-black text-slate-700 tracking-tight uppercase">Control de Insumos</h2>
+                        </div>
+                        <table class="w-full text-left">
+                            <thead class="bg-slate-50 text-slate-400 text-[10px] uppercase font-bold">
+                                <tr>
+                                    <th class="p-6">Insumo</th>
+                                    <th class="p-6">Cantidad</th>
+                                    <th class="p-6 text-right">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lista-inventario" class="divide-y divide-slate-100">
+                            </tbody>
+                        </table>
                     </div>
                 </section>
+            </div>
+        </main>
+    </div>
 
-            </main>
+    <div id="modal-empleado"
+        class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl p-8 shadow-2xl">
+            <h2 class="text-2xl font-black mb-6" id="modal-title">Añadir Empleado</h2>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Nombre Completo</label>
+                    <input type="text" id="emp-nombre"
+                        class="w-full bg-slate-100 border-none rounded-xl p-3 focus:ring-2 focus:ring-amber-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Ocupación</label>
+                    <select id="emp-cargo"
+                        class="w-full bg-slate-100 border-none rounded-xl p-3 focus:ring-2 focus:ring-amber-500 outline-none">
+                        <option value="Chef Principal">Chef Principal</option>
+                        <option value="Cocinero">Cocinero</option>
+                        <option value="Mesero">Mesero</option>
+                        <option value="Cajero">Cajero</option>
+                    </select>
+                </div>
+                <div class="flex gap-3 pt-4">
+                    <button onclick="closeModal()"
+                        class="flex-1 p-3 bg-slate-200 rounded-xl font-bold hover:bg-slate-300 transition">Cancelar</button>
+                    <button onclick="guardarEmpleado()"
+                        class="flex-1 p-3 bg-amber-500 text-white rounded-xl font-bold hover:bg-amber-600 shadow-lg shadow-amber-200 transition">Guardar</button>
+                </div>
+            </div>
         </div>
     </div>
 
     <script>
-        // Función para abrir/cerrar sidebar
-        function toggleSidebar() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('overlay');
-            
-            sidebar.classList.toggle('sidebar-hidden');
-            sidebar.classList.toggle('sidebar-visible');
-            overlay.classList.toggle('hidden');
-        }
+        // --- DATOS INICIALES ---
+        let empleados = [
+            { id: 1, nombre: "Juan Perez", ocupacion: "Chef Principal" },
+            { id: 2, nombre: "Maria Wong", ocupacion: "Cajera" }
+        ];
 
-        // Función para cambiar de módulo y salir de la interfaz anterior
+        let inventario = [
+            { id: 1, nombre: "Arroz Extra", cantidad: 50, unidad: "kg" },
+            { id: 2, nombre: "Sillao (Salsa de Soya)", cantidad: 12, unidad: "Lts" },
+            { id: 3, nombre: "Carne de Cerdo", cantidad: 4, unidad: "kg" }
+        ];
+
+        // --- NAVEGACIÓN ---
         function changeModule(id, btn) {
-            // 1. Ocultar todas las secciones
-            document.querySelectorAll('.view-section').forEach(section => {
-                section.classList.remove('active');
-            });
-
-            // 2. Mostrar la sección elegida
+            document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
             document.getElementById(id).classList.add('active');
-
-            // 3. Actualizar el título del Header
-            const titles = {
-                'dashboard': 'Resumen General',
-                'inventario': 'Inventario de Cocina',
-                'empleados': 'Gestión de Personal',
-                'facturas': 'Facturación y Boletas'
-            };
-            document.getElementById('module-title').innerText = titles[id];
-
-            // 4. Marcar botón como activo en el sidebar
-            document.querySelectorAll('.nav-link').forEach(link => {
-                link.classList.remove('active');
+            document.querySelectorAll('.nav-link').forEach(l => {
+                l.classList.remove('active');
+                l.classList.add('text-slate-400');
             });
             btn.classList.add('active');
+            btn.classList.remove('text-slate-400');
+            document.getElementById('module-title').innerText = btn.innerText.trim();
+        }
 
-            // 5. IMPORTANTE: Si estamos en móvil, cerrar el sidebar al seleccionar
-            if (window.innerWidth < 768) {
-                toggleSidebar();
+        // --- GESTIÓN DE EMPLEADOS ---
+        function renderEmpleados() {
+            const container = document.getElementById('lista-empleados');
+            container.innerHTML = empleados.map(emp => `
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="p-6 font-bold text-slate-700">${emp.nombre}</td>
+                    <td class="p-6 text-slate-500"><span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-xs font-bold">${emp.ocupacion}</span></td>
+                    <td class="p-6 text-right">
+                        <button onclick="editarEmpleado(${emp.id})" class="text-amber-500 hover:text-amber-700 mr-3"><i class="fas fa-edit"></i></button>
+                        <button onclick="eliminarEmpleado(${emp.id})" class="text-red-400 hover:text-red-600"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function guardarEmpleado() {
+            const nombre = document.getElementById('emp-nombre').value;
+            const cargo = document.getElementById('emp-cargo').value;
+            if (!nombre) return alert("Escribe un nombre");
+
+            empleados.push({ id: Date.now(), nombre, ocupacion: cargo });
+            renderEmpleados();
+            closeModal();
+            document.getElementById('emp-nombre').value = "";
+        }
+
+        function eliminarEmpleado(id) {
+            empleados = empleados.filter(e => e.id !== id);
+            renderEmpleados();
+        }
+
+        // --- GESTIÓN DE INVENTARIO ---
+        function renderInventario() {
+            const container = document.getElementById('lista-inventario');
+            container.innerHTML = inventario.map(item => `
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="p-6 font-bold text-slate-700">${item.nombre}</td>
+                    <td class="p-6 text-slate-600 font-mono font-bold">
+                        <span class="${item.cantidad < 5 ? 'text-red-500 bg-red-50' : 'text-slate-600'} px-2 py-1 rounded-lg">
+                            ${item.cantidad} ${item.unidad}
+                        </span>
+                    </td>
+                    <td class="p-6 text-right">
+                        <button onclick="ajustarStock(${item.id}, 1)" class="bg-slate-100 w-8 h-8 rounded-full hover:bg-green-100 hover:text-green-600 transition"><i class="fas fa-plus text-xs"></i></button>
+                        <button onclick="ajustarStock(${item.id}, -1)" class="bg-slate-100 w-8 h-8 rounded-full hover:bg-red-100 hover:text-red-600 transition ml-2"><i class="fas fa-minus text-xs"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function ajustarStock(id, cantidad) {
+            const item = inventario.find(i => i.id === id);
+            if (item) {
+                item.cantidad = Math.max(0, item.cantidad + cantidad);
+                renderInventario();
             }
         }
+
+        // --- MODALES ---
+        function openModal(tipo) {
+            document.getElementById('modal-empleado').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-empleado').classList.add('hidden');
+        }
+
+        // --- GRÁFICOS (CHART.JS) ---
+        const ctx = document.getElementById('platosChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Chaufas', 'Sopas Wantán', 'Tallarines', 'Tipakay', 'Aeropuertos'],
+                datasets: [{
+                    label: 'Pedidos por Categoría',
+                    data: [65, 40, 55, 30, 48],
+                    backgroundColor: '#f59e0b',
+                    borderRadius: 12
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true, grid: { display: false } }, x: { grid: { display: false } } }
+            }
+        });
+
+        // Inicializar tablas
+        renderEmpleados();
+        renderInventario();
     </script>
 </body>
+
 </html>
